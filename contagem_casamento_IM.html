@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Contagem Regressiva Casamento</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #E2725B; /* Terracota */
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      color: #fff;
+      text-align: center;
+      margin: 0;
+    }
+    .container {
+      background: rgba(0,0,0,0.3);
+      padding: 40px;
+      border-radius: 12px;
+    }
+    .monogram {
+      font-size: 3em;
+      font-weight: bold;
+      letter-spacing: 5px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 1.5em;
+      margin-bottom: 20px;
+      font-weight: normal;
+    }
+    #countdown {
+      font-size: 1.8em;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="monogram">I & M</div>
+    <h1>Contagem Regressiva para o Casamento</h1>
+    <div id="countdown"></div>
+  </div>
+
+  <script>
+    // Data e hora do casamento: 28 de março de 2026 às 16h00
+    const targetDate = new Date("March 28, 2026 16:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("countdown").innerHTML =
+        `${days} dias ${hours}h ${minutes}m ${seconds}s`;
+
+      if (distance < 0) {
+        document.getElementById("countdown").innerHTML = "🎉 Chegou o grande momento! 🎉";
+      }
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
